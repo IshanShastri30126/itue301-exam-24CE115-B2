@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import ParcelCard from '../components/ParcelCard';
+import { EmptyParcelsVector } from '../components/VectorArt';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -117,7 +118,7 @@ export default function MyParcelsPage() {
   const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
 
   return (
-    <div>
+    <div className="animate-in">
       <div className="page-header">
         <div>
           <h1 className="page-title">Parcel Tracker</h1>
@@ -130,7 +131,7 @@ export default function MyParcelsPage() {
           <input
             type="search"
             className="form-control"
-            style={{ width: '210px' }}
+            style={{ width: '215px' }}
             placeholder="Search tracking ID or city..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -162,29 +163,49 @@ export default function MyParcelsPage() {
             <span className="stat-value">{parcels.length}</span>
           </div>
           <div className="stat-pill">
-            <span className="stat-label">Active</span>
-            <span className="stat-value" style={{ color: '#2563eb' }}>
+            <span className="stat-label">Active In-Progress</span>
+            <span className="stat-value" style={{ color: 'var(--primary)' }}>
               {activeCount}
             </span>
           </div>
           <div className="stat-pill">
             <span className="stat-label">Delivered</span>
-            <span className="stat-value" style={{ color: '#16a34a' }}>
+            <span className="stat-value" style={{ color: 'var(--success)' }}>
               {deliveredCount}
             </span>
           </div>
         </div>
       )}
 
-      {loading && <div className="card loading-state">Loading your parcels…</div>}
+      {loading && (
+        <div>
+          <div className="loading-state" style={{ padding: '1rem 0 1.5rem' }}>
+            <div className="spinner-primary" />
+            <span>Loading your parcels…</span>
+          </div>
+          <div className="skeleton-grid">
+            <div className="skeleton-card" />
+            <div className="skeleton-card" />
+            <div className="skeleton-card" />
+          </div>
+        </div>
+      )}
 
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card loading-state">
-          {parcels.length === 0
-            ? 'You have not booked any parcels yet.'
-            : `No parcels found matching your filter.`}
+        <div className="glass-card loading-state">
+          <EmptyParcelsVector />
+          <p style={{ marginBottom: '1rem' }}>
+            {parcels.length === 0
+              ? 'You have not booked any parcels yet.'
+              : 'No parcels found matching your filter.'}
+          </p>
+          {parcels.length === 0 && (
+            <Link to="/book" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
+              Book Your First Parcel
+            </Link>
+          )}
         </div>
       )}
 

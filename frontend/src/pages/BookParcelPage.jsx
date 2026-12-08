@@ -93,7 +93,7 @@ export default function BookParcelPage() {
   };
 
   return (
-    <div style={{ maxWidth: '620px', margin: '0 auto' }}>
+    <div className="animate-in" style={{ maxWidth: '640px', margin: '0 auto' }}>
       <div className="page-header">
         <div>
           <h1 className="page-title">Book a Parcel</h1>
@@ -103,13 +103,13 @@ export default function BookParcelPage() {
         </div>
       </div>
 
-      <div className="card">
+      <div className="glass-card">
         {error && <div className="alert alert-error">{error}</div>}
 
         {bookedParcel && (
           <div className="alert alert-success">
             <strong>Parcel booked successfully!</strong> Tracking ID:{' '}
-            <span className="mono" style={{ fontWeight: 700 }}>
+            <span className="mono" style={{ fontWeight: 800 }}>
               {bookedParcel.trackingId}
             </span>{' '}
             (Final Charge: <span className="mono">₹{bookedParcel.charge}</span>)
@@ -154,13 +154,7 @@ export default function BookParcelPage() {
             />
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '1rem',
-            }}
-          >
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label" htmlFor="weightKg">
                 Weight (kg)
@@ -196,7 +190,7 @@ export default function BookParcelPage() {
 
           <div className="estimate-box">
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>
                 Estimated charge: ₹{estimate}
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -207,7 +201,8 @@ export default function BookParcelPage() {
           </div>
 
           <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
-            {submitting ? 'Booking Parcel...' : 'Confirm & Book Parcel'}
+            {submitting && <span className="spinner" />}
+            <span>{submitting ? 'Booking Parcel...' : 'Confirm & Book Parcel'}</span>
           </button>
         </form>
       </div>

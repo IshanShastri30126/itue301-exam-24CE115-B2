@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { AuthShieldVector, HeroLogisticsVector } from '../components/VectorArt';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -16,6 +17,13 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  // Interactive landing page rate calculator state
+  const [calcWeight, setCalcWeight] = useState(2);
+  const [calcService, setCalcService] = useState('express');
+  const previewCharge = Math.round(
+    (50 + 20 * calcWeight) * (calcService === 'express' ? 1.5 : 1)
+  );
 
   if (token) {
     return <Navigate to={role === 'agent' ? '/agent' : '/my-parcels'} replace />;
@@ -44,7 +52,7 @@ export default function LoginPage() {
       }
 
       if (mode === 'register') {
-        setSuccessMsg('Account created successfully. Please log in.');
+        setSuccessMsg('Account created successfully. Please sign in.');
         setMode('login');
         setPassword('');
       } else {
@@ -58,25 +66,108 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail, demoPassword) => {
-    setMode('login');
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setError('');
-  };
-
   return (
-    <div className="auth-wrapper">
-      <div className="card">
-        <div style={{ marginBottom: '1.25rem' }}>
-          <h1 className="page-title" style={{ fontSize: '1.45rem' }}>
-            {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create Customer Account'}
-          </h1>
-          <p className="page-subtitle">
-            {mode === 'login'
-              ? 'Book couriers, track shipments, and manage deliveries.'
-              : 'Register as a SwiftParcel customer to start shipping.'}
-          </p>
+    <div className="landing-grid animate-in">
+      {/* Interactive Hero & Vector Art */}
+      <section>
+        <div className="hero-pill">
+          <span>⚡</span>
+          <span>Real-Time Courier &amp; Hub Network</span>
+        </div>
+
+        <h1 className="hero-title">
+          Ship Smarter Across <span>Regional Hubs</span>
+        </h1>
+        <p className="hero-desc">
+          Book door-to-hub parcels in seconds, calculate transparent shipping rates live, and
+          track every milestone from pickup to doorstep delivery.
+        </p>
+
+        <HeroLogisticsVector />
+
+        {/* Interactive Rate Estimator Widget */}
+        <div className="glass-card" style={{ marginTop: '1.25rem', padding: '1.15rem 1.3rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ flex: 1, minWidth: '180px' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+                Interactive Rate Estimator: <span className="mono">{calcWeight} kg</span>
+              </div>
+              <input
+                type="range"
+                min="0.5"
+                max="30"
+                step="0.5"
+                value={calcWeight}
+                onChange={(e) => setCalcWeight(Number(e.target.value))}
+                style={{ width: '100%', accentColor: 'var(--primary)' }}
+                aria-label="Preview parcel weight"
+              />
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.4rem' }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${calcService === 'standard' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setCalcService('standard')}
+              >
+                Standard
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${calcService === 'express' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setCalcService('express')}
+              >
+                Express
+              </button>
+            </div>
+
+            <div style={{ textAlign: 'right' }}>
+              <span className="detail-label">Estimated Fare</span>
+              <span className="mono" style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--primary)' }}>
+                ₹{previewCharge}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-features">
+          <div className="feature-mini">
+            <div className="feature-mini-title">Live 4-Stage Tracker</div>
+            <div className="feature-mini-sub">Booked to Delivered visibility</div>
+          </div>
+          <div className="feature-mini">
+            <div className="feature-mini-title">Cached Hub Status</div>
+            <div className="feature-mini-sub">Sub-millisecond hub lookups</div>
+          </div>
+          <div className="feature-mini">
+            <div className="feature-mini-title">Instant SMS Alerts</div>
+            <div className="feature-mini-sub">Event-driven notifications</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Glassmorphism Login & Register Card */}
+      <section className="glass-card">
+        <div className="auth-header-vector">
+          <AuthShieldVector mode={mode} />
+          <div>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+              {mode === 'login' ? 'Welcome Back' : 'Create Account'}
+            </h2>
+            <p className="page-subtitle" style={{ marginTop: 0, fontSize: '0.86rem' }}>
+              {mode === 'login'
+                ? 'Sign in to access your shipments or agent console.'
+                : 'Register as a SwiftParcel customer in seconds.'}
+            </p>
+          </div>
         </div>
 
         <div className="tabs">
@@ -119,7 +210,7 @@ export default function LoginPage() {
                   className="form-control"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Aarav Shah"
+                  placeholder="Enter your full name"
                   required
                 />
               </div>
@@ -134,7 +225,7 @@ export default function LoginPage() {
                   className="form-control"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="9898989898"
+                  placeholder="10-digit mobile number"
                 />
               </div>
             </>
@@ -150,7 +241,7 @@ export default function LoginPage() {
               className="form-control"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="name@example.com"
               required
             />
           </div>
@@ -171,27 +262,19 @@ export default function LoginPage() {
           </div>
 
           <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-            {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+            {loading && <span className="spinner" />}
+            <span>
+              {loading
+                ? mode === 'login'
+                  ? 'Signing in...'
+                  : 'Creating account...'
+                : mode === 'login'
+                ? 'Sign In'
+                : 'Create Account'}
+            </span>
           </button>
         </form>
-
-        <div className="demo-helpers">
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => fillDemo('customer@swiftparcel.in', 'customer123')}
-          >
-            Demo Customer
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => fillDemo('agent@swiftparcel.in', 'agent123')}
-          >
-            Demo Agent
-          </button>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

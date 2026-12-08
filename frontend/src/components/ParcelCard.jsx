@@ -1,9 +1,11 @@
+import { useState } from 'react';
+
 const STATUS_COLORS = {
-  booked: { background: '#dbeafe', color: '#1d4ed8', borderColor: '#bfdbfe' },
-  'in-transit': { background: '#ffedd5', color: '#c2410c', borderColor: '#fed7aa' },
-  'out-for-delivery': { background: '#f3e8ff', color: '#7e22ce', borderColor: '#e9d5ff' },
-  delivered: { background: '#dcfce7', color: '#15803d', borderColor: '#bbf7d0' },
-  cancelled: { background: '#f1f5f9', color: '#475569', borderColor: '#e2e8f0' },
+  booked: { background: 'rgba(37, 99, 235, 0.14)', color: '#2563eb', borderColor: 'rgba(37, 99, 235, 0.3)' },
+  'in-transit': { background: 'rgba(234, 88, 12, 0.14)', color: '#ea580c', borderColor: 'rgba(234, 88, 12, 0.3)' },
+  'out-for-delivery': { background: 'rgba(147, 51, 234, 0.14)', color: '#9333ea', borderColor: 'rgba(147, 51, 234, 0.3)' },
+  delivered: { background: 'rgba(22, 163, 74, 0.14)', color: '#16a34a', borderColor: 'rgba(22, 163, 74, 0.3)' },
+  cancelled: { background: 'rgba(100, 116, 139, 0.14)', color: '#64748b', borderColor: 'rgba(100, 116, 139, 0.3)' },
 };
 
 const TRACKER_STEPS = [
@@ -27,16 +29,36 @@ export default function ParcelCard({
   onCancel,
   originHub,
 }) {
+  const [copied, setCopied] = useState(false);
   const badgeStyle = STATUS_COLORS[status] || STATUS_COLORS.booked;
   const activeStepIndex = TRACKER_STEPS.findIndex((s) => s.key === status);
   const isCancelled = status === 'cancelled';
 
+  const handleCopy = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(trackingId).catch(() => {});
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   return (
-    <article className="parcel-card">
+    <article className="parcel-card animate-in">
       <div className="parcel-card-top">
         <div>
           <span className="detail-label">Tracking ID</span>
-          <div className="parcel-tracking mono">{trackingId}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <span className="parcel-tracking mono">{trackingId}</span>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="btn btn-outline btn-sm"
+              style={{ padding: '0.18rem 0.45rem', fontSize: '0.7rem', borderRadius: '6px' }}
+              title="Copy tracking ID"
+            >
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
         </div>
         <div className="parcel-badges">
           {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
@@ -46,14 +68,12 @@ export default function ParcelCard({
         </div>
       </div>
 
-      {/* Route banner */}
       <div className="tracker-route">
-        <span className="route-city">{originHub?.city || 'Origin Hub'}</span>
-        <span className="route-arrow">→</span>
-        <span className="route-city">{destinationCity}</span>
+        <span>{originHub?.city || 'Origin Hub'}</span>
+        <span className="route-arrow">──✈──</span>
+        <span>{destinationCity}</span>
       </div>
 
-      {/* Visual Shipment Progress Tracker */}
       {isCancelled ? (
         <div className="tracker-cancelled">
           Shipment cancelled — no further transit updates
@@ -109,7 +129,7 @@ export default function ParcelCard({
       </div>
 
       <div className="parcel-card-footer">
-        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
           {status === 'booked' ? 'Eligible for cancellation' : 'Status locked for cancellation'}
         </span>
         {status === 'booked' && (
