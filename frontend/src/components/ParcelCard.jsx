@@ -6,8 +6,15 @@ const STATUS_COLORS = {
   cancelled: { background: '#f1f5f9', color: '#475569', borderColor: '#e2e8f0' },
 };
 
+const TRACKER_STEPS = [
+  { key: 'booked', label: 'Booked' },
+  { key: 'in-transit', label: 'In Transit' },
+  { key: 'out-for-delivery', label: 'Out for Delivery' },
+  { key: 'delivered', label: 'Delivered' },
+];
+
 /**
- * Presentational component for a single parcel.
+ * Presentational component for a single parcel with a 4-stage visual shipment tracker.
  * Receives data and onCancel callback via props without calling any API directly.
  */
 export default function ParcelCard({
@@ -18,8 +25,11 @@ export default function ParcelCard({
   status,
   charge,
   onCancel,
+  originHub,
 }) {
   const badgeStyle = STATUS_COLORS[status] || STATUS_COLORS.booked;
+  const activeStepIndex = TRACKER_STEPS.findIndex((s) => s.key === status);
+  const isCancelled = status === 'cancelled';
 
   return (
     <article className="parcel-card">
@@ -35,6 +45,47 @@ export default function ParcelCard({
           </span>
         </div>
       </div>
+
+      {/* Route banner */}
+      <div className="tracker-route">
+        <span className="route-city">{originHub?.city || 'Origin Hub'}</span>
+        <span className="route-arrow">→</span>
+        <span className="route-city">{destinationCity}</span>
+      </div>
+
+      {/* Visual Shipment Progress Tracker */}
+      {isCancelled ? (
+        <div className="tracker-cancelled">
+          Shipment cancelled — no further transit updates
+        </div>
+      ) : (
+        <div className="tracker-stepper" aria-label={`Shipment progress: ${status}`}>
+          {TRACKER_STEPS.map((step, index) => {
+            const isCompleted = index <= activeStepIndex;
+            const isCurrent = index === activeStepIndex;
+            return (
+              <div
+                key={step.key}
+                className={`tracker-step ${isCompleted ? 'completed' : ''} ${
+                  isCurrent ? 'current' : ''
+                }`}
+              >
+                <div className="tracker-dot-row">
+                  <span className="tracker-dot">{isCompleted ? '✓' : index + 1}</span>
+                  {index < TRACKER_STEPS.length - 1 && (
+                    <span
+                      className={`tracker-line ${
+                        index < activeStepIndex ? 'completed' : ''
+                      }`}
+                    />
+                  )}
+                </div>
+                <span className="tracker-label">{step.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <div className="parcel-details">
         <div>

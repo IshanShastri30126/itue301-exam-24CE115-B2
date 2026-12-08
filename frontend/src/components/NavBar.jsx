@@ -16,7 +16,7 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={token ? '/my-parcels' : '/'} className="brand">
+        <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="brand">
           <span className="brand-badge">SP</span>
           <span>SwiftParcel</span>
         </Link>
@@ -27,7 +27,12 @@ export default function NavBar() {
               Login
             </Link>
           )}
-          {token && role === 'customer' && (
+          {token && role === 'agent' && (
+            <Link to="/agent" className={isActive('/agent')}>
+              Agent Panel
+            </Link>
+          )}
+          {token && role !== 'agent' && (
             <>
               <Link to="/book" className={isActive('/book')}>
                 Book Parcel
@@ -36,21 +41,6 @@ export default function NavBar() {
                 My Parcels
               </Link>
             </>
-          )}
-          {token && role === 'agent' && (
-            <>
-              <Link to="/agent" className={isActive('/agent')}>
-                Agent Panel
-              </Link>
-              <Link to="/my-parcels" className={isActive('/my-parcels')}>
-                My Parcels
-              </Link>
-            </>
-          )}
-          {token && role !== 'customer' && role !== 'agent' && (
-            <Link to="/my-parcels" className={isActive('/my-parcels')}>
-              My Parcels
-            </Link>
           )}
         </nav>
 

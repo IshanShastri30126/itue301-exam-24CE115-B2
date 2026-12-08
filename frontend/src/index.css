@@ -456,3 +456,129 @@ body {
   color: var(--text-muted);
   background: var(--surface-muted);
 }
+
+/* Shipment Tracker & KPI Strip */
+.stats-strip {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tracker-route {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-muted);
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.route-city {
+  color: var(--text);
+}
+
+.route-arrow {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tracker-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+}
+
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tracker-dot-row {
+  display: flex;
+  align-items: center;
+}
+
+.tracker-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracker-step.completed .tracker-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.tracker-step.current .tracker-dot {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.tracker-line {
+  height: 2px;
+  flex: 1;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.tracker-line.completed {
+  background: var(--primary);
+}
+
+.tracker-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.tracker-step.completed .tracker-label {
+  color: var(--text);
+}
+
+.tracker-cancelled {
+  background: var(--surface-muted);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  text-align: center;
+}
