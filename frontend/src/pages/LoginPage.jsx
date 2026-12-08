@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { AuthShieldVector, HeroLogisticsVector } from '../components/VectorArt';
 
@@ -8,8 +8,11 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 export default function LoginPage() {
   const { token, role, login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [mode, setMode] = useState('login');
+  const [mode, setMode] = useState(
+    searchParams.get('mode') === 'register' ? 'register' : 'login'
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -18,12 +21,11 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  // Interactive landing page rate calculator state
-  const [calcWeight, setCalcWeight] = useState(2);
-  const [calcService, setCalcService] = useState('express');
-  const previewCharge = Math.round(
-    (50 + 20 * calcWeight) * (calcService === 'express' ? 1.5 : 1)
-  );
+  useEffect(() => {
+    if (searchParams.get('mode') === 'register') {
+      setMode('register');
+    }
+  }, [searchParams]);
 
   const getHomeRoute = (userRole) => {
     if (userRole === 'admin') return '/admin';
@@ -74,89 +76,24 @@ export default function LoginPage() {
 
   return (
     <div className="landing-grid animate-in">
-      {/* Interactive Hero & Vector Art */}
-      <section>
-        <div className="hero-pill">
-          <span>⚡</span>
-          <span>Real-Time Courier &amp; Hub Network</span>
+      {/* Vector Illustration Panel */}
+      <section style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div>
+          <div className="hero-pill">
+            <span>🔐</span>
+            <span>Secure Role-Based Access</span>
+          </div>
+          <h1 className="hero-title" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
+            Access Your <span>SwiftParcel</span> Workspace
+          </h1>
+          <p className="hero-desc" style={{ marginBottom: '1rem' }}>
+            Sign in as a Customer, Delivery Agent, or System Admin to book shipments, update
+            delivery status, or manage regional hubs.
+          </p>
         </div>
 
-        <h1 className="hero-title">
-          Ship Smarter Across <span>Regional Hubs</span>
-        </h1>
-        <p className="hero-desc">
-          Book door-to-hub parcels in seconds, calculate transparent shipping rates live, and
-          track every milestone from pickup to doorstep delivery.
-        </p>
-
-        <HeroLogisticsVector />
-
-        {/* Interactive Rate Estimator Widget */}
-        <div className="glass-card" style={{ marginTop: '1.25rem', padding: '1.15rem 1.3rem' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem',
-              flexWrap: 'wrap',
-            }}
-          >
-            <div style={{ flex: 1, minWidth: '180px' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-                Interactive Rate Estimator: <span className="mono">{calcWeight} kg</span>
-              </div>
-              <input
-                type="range"
-                min="0.5"
-                max="30"
-                step="0.5"
-                value={calcWeight}
-                onChange={(e) => setCalcWeight(Number(e.target.value))}
-                style={{ width: '100%', accentColor: 'var(--primary)' }}
-                aria-label="Preview parcel weight"
-              />
-            </div>
-
-            <div style={{ display: 'flex', gap: '0.4rem' }}>
-              <button
-                type="button"
-                className={`btn btn-sm ${calcService === 'standard' ? 'btn-primary' : 'btn-outline'}`}
-                onClick={() => setCalcService('standard')}
-              >
-                Standard
-              </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${calcService === 'express' ? 'btn-primary' : 'btn-outline'}`}
-                onClick={() => setCalcService('express')}
-              >
-                Express
-              </button>
-            </div>
-
-            <div style={{ textAlign: 'right' }}>
-              <span className="detail-label">Estimated Fare</span>
-              <span className="mono" style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--primary)' }}>
-                ₹{previewCharge}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-features">
-          <div className="feature-mini">
-            <div className="feature-mini-title">Live 4-Stage Tracker</div>
-            <div className="feature-mini-sub">Booked to Delivered visibility</div>
-          </div>
-          <div className="feature-mini">
-            <div className="feature-mini-title">Cached Hub Status</div>
-            <div className="feature-mini-sub">Sub-millisecond hub lookups</div>
-          </div>
-          <div className="feature-mini">
-            <div className="feature-mini-title">Instant SMS Alerts</div>
-            <div className="feature-mini-sub">Event-driven notifications</div>
-          </div>
+        <div className="glass-card" style={{ display: 'flex', justifyContent: 'center' }}>
+          <HeroLogisticsVector />
         </div>
       </section>
 
@@ -166,11 +103,11 @@ export default function LoginPage() {
           <AuthShieldVector mode={mode} />
           <div>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
-              {mode === 'login' ? 'Welcome Back' : 'Create Account'}
+              {mode === 'login' ? 'Sign In' : 'Create Customer Account'}
             </h2>
             <p className="page-subtitle" style={{ marginTop: 0, fontSize: '0.86rem' }}>
               {mode === 'login'
-                ? 'Sign in to access your shipments or agent console.'
+                ? 'Enter your credentials to continue.'
                 : 'Register as a SwiftParcel customer in seconds.'}
             </p>
           </div>

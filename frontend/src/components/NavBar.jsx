@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import EchoText from './EchoText';
 
 export default function NavBar() {
   const { customer, token, role, logout } = useAuth();
@@ -18,21 +19,11 @@ export default function NavBar() {
 
   const isActive = (path) => (location.pathname === path ? 'nav-link active' : 'nav-link');
 
-  const homePath = !token
-    ? '/'
-    : role === 'admin'
-    ? '/admin'
-    : role === 'agent'
-    ? '/agent'
-    : '/my-parcels';
-
   const navItems = (
     <>
-      {!token && (
-        <Link to="/" className={isActive('/')} onClick={() => setMenuOpen(false)}>
-          Home &amp; Login
-        </Link>
-      )}
+      <Link to="/" className={isActive('/')} onClick={() => setMenuOpen(false)}>
+        Home
+      </Link>
       {token && role === 'admin' && (
         <Link to="/admin" className={isActive('/admin')} onClick={() => setMenuOpen(false)}>
           Admin Console
@@ -80,9 +71,28 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={homePath} className="brand" onClick={() => setMenuOpen(false)}>
+        <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
           <span className="brand-badge">SP</span>
-          <span>SwiftParcel</span>
+          <EchoText
+            text="SwiftParcel"
+            echoes={8}
+            lag={0.22}
+            offset={12}
+            direction="right"
+            fade={0.68}
+            blur={2}
+            tint="#60a5fa"
+            echoStyle="solid"
+            echoScale={1}
+            mode="both"
+            trail="pointer"
+            clickBurst
+            cursorRadius={160}
+            duration={800}
+            ease="ease-out"
+            fontSize="1.18rem"
+            fontWeight={800}
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -100,9 +110,25 @@ export default function NavBar() {
               {themeIcon}
             </button>
 
-            {token && (
+            {!token ? (
+              <Link
+                to="/login"
+                className="btn btn-primary btn-sm"
+                style={{ textDecoration: 'none' }}
+              >
+                Login
+              </Link>
+            ) : (
               <>
-                <Link to="/profile" style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text)', textDecoration: 'none' }}>
+                <Link
+                  to="/profile"
+                  style={{
+                    fontSize: '0.86rem',
+                    fontWeight: 600,
+                    color: 'var(--text)',
+                    textDecoration: 'none',
+                  }}
+                >
                   {customer?.name}
                 </Link>
                 <span className="role-chip">{role}</span>
@@ -145,6 +171,16 @@ export default function NavBar() {
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
         <nav className="nav-links" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
           {navItems}
+          {!token && (
+            <Link
+              to="/login"
+              className="btn btn-primary btn-sm"
+              style={{ textDecoration: 'none', marginTop: '0.35rem' }}
+              onClick={() => setMenuOpen(false)}
+            >
+              Login
+            </Link>
+          )}
         </nav>
         {token && (
           <div
