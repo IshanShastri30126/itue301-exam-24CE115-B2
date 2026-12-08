@@ -7,8 +7,10 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import BookParcelPage from './pages/BookParcelPage';
 import MyParcelsPage from './pages/MyParcelsPage';
+import ProfilePage from './pages/ProfilePage';
 
 const AgentPanel = lazy(() => import('./pages/AgentPanel'));
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
 
 function RouteLoader() {
   return (
@@ -51,6 +53,24 @@ export default function App() {
                     <Suspense fallback={<RouteLoader />}>
                       <AgentPanel />
                     </Suspense>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute>
+                    <Suspense fallback={<RouteLoader />}>
+                      <AdminPanel />
+                    </Suspense>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />

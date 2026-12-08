@@ -66,8 +66,8 @@ export default function MyParcelsPage() {
     fetchMyParcels();
   }, [token, role, logout, navigate]);
 
-  if (role === 'agent') {
-    return <Navigate to="/agent" replace />;
+  if (role === 'agent' || role === 'admin') {
+    return <Navigate to={role === 'admin' ? '/admin' : '/agent'} replace />;
   }
 
   const handleCancel = async (trackingId) => {

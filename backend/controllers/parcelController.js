@@ -188,6 +188,7 @@ const updateParcelStatus = async (req, res, next) => {
     }
 
     parcel.status = expectedNext;
+    parcel.updatedByAgentId = req.user.id;
     await parcel.save();
     await parcel.populate('originHubId', 'name city');
 

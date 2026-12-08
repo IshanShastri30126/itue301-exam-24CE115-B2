@@ -56,6 +56,23 @@ const seedData = async () => {
     console.log('[SEED] Customer account already exists');
   }
 
+  // Seed an admin account
+  const adminEmail = 'admin@swiftparcel.in';
+  const existingAdmin = await Customer.findOne({ email: adminEmail });
+  if (!existingAdmin) {
+    const hashedPassword = await bcrypt.hash('admin123', 10);
+    await Customer.create({
+      name: 'System Admin',
+      email: adminEmail,
+      password: hashedPassword,
+      phone: '9999999999',
+      role: 'admin',
+    });
+    console.log('[SEED] Created admin account: admin@swiftparcel.in / admin123');
+  } else {
+    console.log('[SEED] Admin account already exists');
+  }
+
   await mongoose.disconnect();
   console.log('[SEED] Done');
 };

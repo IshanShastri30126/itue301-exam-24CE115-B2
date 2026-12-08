@@ -18,6 +18,14 @@ export default function NavBar() {
 
   const isActive = (path) => (location.pathname === path ? 'nav-link active' : 'nav-link');
 
+  const homePath = !token
+    ? '/'
+    : role === 'admin'
+    ? '/admin'
+    : role === 'agent'
+    ? '/agent'
+    : '/my-parcels';
+
   const navItems = (
     <>
       {!token && (
@@ -25,12 +33,17 @@ export default function NavBar() {
           Home &amp; Login
         </Link>
       )}
+      {token && role === 'admin' && (
+        <Link to="/admin" className={isActive('/admin')} onClick={() => setMenuOpen(false)}>
+          Admin Console
+        </Link>
+      )}
       {token && role === 'agent' && (
         <Link to="/agent" className={isActive('/agent')} onClick={() => setMenuOpen(false)}>
           Agent Panel
         </Link>
       )}
-      {token && role !== 'agent' && (
+      {token && role === 'customer' && (
         <>
           <Link to="/book" className={isActive('/book')} onClick={() => setMenuOpen(false)}>
             Book Parcel
@@ -43,6 +56,11 @@ export default function NavBar() {
             Parcel Tracker
           </Link>
         </>
+      )}
+      {token && (
+        <Link to="/profile" className={isActive('/profile')} onClick={() => setMenuOpen(false)}>
+          Profile
+        </Link>
       )}
     </>
   );
@@ -62,11 +80,7 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link
-          to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'}
-          className="brand"
-          onClick={() => setMenuOpen(false)}
-        >
+        <Link to={homePath} className="brand" onClick={() => setMenuOpen(false)}>
           <span className="brand-badge">SP</span>
           <span>SwiftParcel</span>
         </Link>
@@ -88,7 +102,9 @@ export default function NavBar() {
 
             {token && (
               <>
-                <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>{customer?.name}</span>
+                <Link to="/profile" style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text)', textDecoration: 'none' }}>
+                  {customer?.name}
+                </Link>
                 <span className="role-chip">{role}</span>
                 <button type="button" onClick={handleLogout} className="btn btn-outline btn-sm">
                   Logout

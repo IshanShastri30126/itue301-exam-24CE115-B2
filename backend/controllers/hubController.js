@@ -33,8 +33,33 @@ const getHubs = async (req, res, next) => {
 };
 
 /**
+ * POST /api/v1/hubs
+ * Admin-only: creates a new hub location and invalidates the hubs cache.
+ */
+const createHub = async (req, res, next) => {
+  try {
+    const { name, city, pincode, isOperational = true } = req.body || {};
+    const hub = await Hub.create({
+      name,
+      city,
+      pincode,
+      isOperational: Boolean(isOperational),
+    });
+
+    cache.del(HUBS_CACHE_KEY);
+
+    return res.status(201).json({
+      success: true,
+      hub,
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
+/**
  * PATCH /api/v1/hubs/:id
- * Agent-only: toggles isOperational on a hub and invalidates the hubs cache.
+ * Agent/Admin: toggles isOperational on a hub and invalidates the hubs cache.
  */
 const toggleHubOperational = async (req, res, next) => {
   try {
@@ -63,4 +88,4 @@ const toggleHubOperational = async (req, res, next) => {
   }
 };
 
-module.exports = { getHubs, toggleHubOperational };
+module.exports = { getHubs, createHub, toggleHubOperational };

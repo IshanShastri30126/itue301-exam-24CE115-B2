@@ -60,7 +60,7 @@ export default function AgentPanel() {
   }, [role, token, logout, navigate]);
 
   if (role !== 'agent') {
-    return <Navigate to="/my-parcels" replace />;
+    return <Navigate to={role === 'admin' ? '/admin' : '/my-parcels'} replace />;
   }
 
   const advanceStatus = async (parcelId) => {

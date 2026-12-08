@@ -25,8 +25,14 @@ export default function LoginPage() {
     (50 + 20 * calcWeight) * (calcService === 'express' ? 1.5 : 1)
   );
 
+  const getHomeRoute = (userRole) => {
+    if (userRole === 'admin') return '/admin';
+    if (userRole === 'agent') return '/agent';
+    return '/my-parcels';
+  };
+
   if (token) {
-    return <Navigate to={role === 'agent' ? '/agent' : '/my-parcels'} replace />;
+    return <Navigate to={getHomeRoute(role)} replace />;
   }
 
   const handleSubmit = async (e) => {
@@ -57,7 +63,7 @@ export default function LoginPage() {
         setPassword('');
       } else {
         login(data.customer, data.token);
-        navigate(data.customer.role === 'agent' ? '/agent' : '/my-parcels');
+        navigate(getHomeRoute(data.customer.role));
       }
     } catch (err) {
       setError(err.message);

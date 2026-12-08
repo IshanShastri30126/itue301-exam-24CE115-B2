@@ -49,6 +49,11 @@ const parcelSchema = new mongoose.Schema(
       },
       default: 'booked',
     },
+    updatedByAgentId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Customer',
+      default: null,
+    },
   },
   { timestamps: true }
 );
