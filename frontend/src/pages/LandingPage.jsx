@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import DepthText from '../components/DepthText';
-import { HeroLogisticsVector } from '../components/VectorArt';
+import TypingText from '../components/TypingText';
+import { BrandLogo, HeroLogisticsVector } from '../components/VectorArt';
 
 export default function LandingPage() {
   const { token, role } = useAuth();
@@ -18,34 +18,23 @@ export default function LandingPage() {
 
   return (
     <div className="animate-in">
-      <div className="landing-grid" style={{ paddingTop: '1.5rem' }}>
-        {/* Left Hero with DepthText */}
+      <div className="landing-grid" style={{ paddingTop: '1.75rem' }}>
+        {/* Left Hero with Typing Animation & Logo */}
         <section>
           <div className="hero-pill">
             <span>⚡</span>
             <span>Next-Gen Courier &amp; Hub Network</span>
           </div>
 
-          <div style={{ margin: '0.25rem 0 1rem' }}>
-            <DepthText
-              text="SwiftParcel"
-              layers={28}
-              depth={2.2}
-              depthColor="#4f46e5"
-              gradientDepth={false}
-              hoverPush={0.5}
-              float={false}
-              tilt={7.5}
-              pointerTracking
-              smoothing={0.14}
-              perspective={900}
-              autoOrbit
-              orbitSpeed={0.35}
-              fontSize="clamp(2.8rem, 7vw, 4.75rem)"
-              fontWeight={900}
-              shadow
-              outline={false}
-              intro
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', margin: '0.35rem 0 0.85rem', flexWrap: 'wrap' }}>
+            <BrandLogo size={54} />
+            <TypingText
+              texts={['SwiftParcel', 'Fast. Tracked. Reliable.']}
+              loop
+              typingSpeed={85}
+              deletingSpeed={45}
+              pauseMs={2200}
+              className="hero-brand-typing"
             />
           </div>
 
@@ -60,15 +49,15 @@ export default function LandingPage() {
 
           <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
             {token ? (
-              <Link to={dashboardPath} className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              <Link to={dashboardPath} className="btn btn-primary" style={{ textDecoration: 'none', borderRadius: '999px', padding: '0.72rem 1.4rem' }}>
                 Go to Dashboard →
               </Link>
             ) : (
               <>
-                <Link to="/login" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+                <Link to="/login" className="btn btn-primary" style={{ textDecoration: 'none', borderRadius: '999px', padding: '0.72rem 1.4rem' }}>
                   Login to Portal →
                 </Link>
-                <Link to="/login?mode=register" className="btn btn-outline" style={{ textDecoration: 'none' }}>
+                <Link to="/login?mode=register" className="btn btn-outline" style={{ textDecoration: 'none', borderRadius: '999px', padding: '0.72rem 1.4rem' }}>
                   Create Customer Account
                 </Link>
               </>

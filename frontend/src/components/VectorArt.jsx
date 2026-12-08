@@ -106,3 +106,38 @@ export function EmptyParcelsVector() {
     </svg>
   );
 }
+
+export function BrandLogo({ size = 38 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="brand-logo-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="logoBg" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#38BDF8" />
+          <stop offset="0.5" stopColor="#2563EB" />
+          <stop offset="1" stopColor="#4F46E5" />
+        </linearGradient>
+        <linearGradient id="logoCubeTop" x1="12" y1="11" x2="32" y2="21" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#DBEAFE" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="40" height="40" rx="13" fill="url(#logoBg)" />
+      <rect x="2.75" y="2.75" width="38.5" height="38.5" rx="12.25" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.5" />
+      {/* Isometric Courier Box + Speed Wing */}
+      <path d="M22 10.5L32.5 16.2L22 21.8L11.5 16.2L22 10.5Z" fill="url(#logoCubeTop)" />
+      <path d="M11.5 16.2L22 21.8V33.5L11.5 27.8V16.2Z" fill="#E0F2FE" fillOpacity="0.92" />
+      <path d="M32.5 16.2L22 21.8V33.5L32.5 27.8V16.2Z" fill="#BFDBFE" fillOpacity="0.95" />
+      {/* Speed Ribbon */}
+      <path d="M16.5 13.4L27 19.1" stroke="#38BDF8" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M7.5 19.5H10.5M6 23.5H10" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.85" />
+    </svg>
+  );
+}

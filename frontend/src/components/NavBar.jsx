@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import EchoText from './EchoText';
+import TypingText from './TypingText';
+import { BrandLogo } from './VectorArt';
 
 export default function NavBar() {
   const { customer, token, role, logout } = useAuth();
@@ -69,139 +70,135 @@ export default function NavBar() {
     );
 
   return (
-    <header className="navbar">
-      <div className="navbar-inner">
-        <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-badge">SP</span>
-          <EchoText
-            text="SwiftParcel"
-            echoes={8}
-            lag={0.22}
-            offset={12}
-            direction="right"
-            fade={0.68}
-            blur={2}
-            tint="#60a5fa"
-            echoStyle="solid"
-            echoScale={1}
-            mode="both"
-            trail="pointer"
-            clickBurst
-            cursorRadius={160}
-            duration={800}
-            ease="ease-out"
-            fontSize="1.18rem"
-            fontWeight={800}
-          />
-        </Link>
+    <div className="navbar-wrap">
+      <header className={`navbar ${menuOpen ? 'drawer-open' : ''}`}>
+        <div className="navbar-inner">
+          <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
+            <BrandLogo size={36} />
+            <TypingText
+              text="SwiftParcel"
+              className="nav-brand-typing"
+              typingSpeed={95}
+              loop={false}
+            />
+          </Link>
 
-        {/* Desktop Nav */}
-        <div className="nav-desktop">
-          <nav className="nav-links">{navItems}</nav>
+          {/* Desktop Nav */}
+          <div className="nav-desktop">
+            <nav className="nav-links">{navItems}</nav>
 
-          <div className="nav-actions">
+            <div className="nav-actions">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-toggle"
+                style={{ borderRadius: '999px' }}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              >
+                {themeIcon}
+              </button>
+
+              {!token ? (
+                <Link
+                  to="/login"
+                  className="btn btn-primary btn-sm"
+                  style={{ textDecoration: 'none', borderRadius: '999px', padding: '0.48rem 1.15rem' }}
+                >
+                  Login
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/profile"
+                    style={{
+                      fontSize: '0.86rem',
+                      fontWeight: 600,
+                      color: 'var(--text)',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {customer?.name}
+                  </Link>
+                  <span className="role-chip">{role}</span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn btn-outline btn-sm"
+                    style={{ borderRadius: '999px' }}
+                  >
+                    Logout
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="nav-actions" style={{ display: 'flex' }}>
             <button
               type="button"
               onClick={toggleTheme}
-              className="theme-toggle"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              className="theme-toggle mobile-menu-btn"
+              style={{ borderRadius: '999px' }}
+              aria-label="Toggle theme"
             >
               {themeIcon}
             </button>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              style={{ borderRadius: '999px' }}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                {menuOpen ? (
+                  <path d="M18 6L6 18M6 6l12 12" />
+                ) : (
+                  <path d="M3 12h18M3 6h18M3 18h18" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
 
-            {!token ? (
+        {/* Mobile Drawer */}
+        <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
+          <nav className="nav-links" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+            {navItems}
+            {!token && (
               <Link
                 to="/login"
                 className="btn btn-primary btn-sm"
-                style={{ textDecoration: 'none' }}
+                style={{ textDecoration: 'none', marginTop: '0.35rem', borderRadius: '999px' }}
+                onClick={() => setMenuOpen(false)}
               >
                 Login
               </Link>
-            ) : (
-              <>
-                <Link
-                  to="/profile"
-                  style={{
-                    fontSize: '0.86rem',
-                    fontWeight: 600,
-                    color: 'var(--text)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  {customer?.name}
-                </Link>
-                <span className="role-chip">{role}</span>
-                <button type="button" onClick={handleLogout} className="btn btn-outline btn-sm">
-                  Logout
-                </button>
-              </>
             )}
-          </div>
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="nav-actions" style={{ display: 'flex' }}>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="theme-toggle mobile-menu-btn"
-            aria-label="Toggle theme"
-          >
-            {themeIcon}
-          </button>
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {menuOpen ? (
-                <path d="M18 6L6 18M6 6l12 12" />
-              ) : (
-                <path d="M3 12h18M3 6h18M3 18h18" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        <nav className="nav-links" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-          {navItems}
-          {!token && (
-            <Link
-              to="/login"
-              className="btn btn-primary btn-sm"
-              style={{ textDecoration: 'none', marginTop: '0.35rem' }}
-              onClick={() => setMenuOpen(false)}
+          </nav>
+          {token && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingTop: '0.5rem',
+                borderTop: '1px solid var(--border)',
+              }}
             >
-              Login
-            </Link>
-          )}
-        </nav>
-        {token && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              paddingTop: '0.5rem',
-              borderTop: '1px solid var(--border)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{customer?.name}</span>
-              <span className="role-chip">{role}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{customer?.name}</span>
+                <span className="role-chip">{role}</span>
+              </div>
+              <button type="button" onClick={handleLogout} className="btn btn-outline btn-sm">
+                Logout
+              </button>
             </div>
-            <button type="button" onClick={handleLogout} className="btn btn-outline btn-sm">
-              Logout
-            </button>
-          </div>
-        )}
-      </div>
-    </header>
+          )}
+        </div>
+      </header>
+    </div>
   );
 }
